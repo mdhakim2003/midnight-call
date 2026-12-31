@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midnight call</title>
+<meta name="claude:search" content="A one-screen romantic invitation to a New Year's Eve call starting at 11:55 PM. The guest taps yes or no, then sees a live countdown and can send a ready-made reply. Raspberry pink with a big white clock tied with a ribbon bow. Also a New Year date invite or cute ask-out page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#c2255c;--deep:#8f1541;--ink:#fff;--blush:#ffd9e6;--butter:#ffe27a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1{margin:0;font-size:clamp(32px,8.5vw,46px);line-height:1.05;font-weight:600;text-wrap:balance}
+p{margin:0;text-wrap:balance}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{min-height:100%;max-width:520px;margin:auto;padding:20px 20px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+#clock{width:min(82vw,42vh,360px);height:auto;display:block;overflow:visible}
+#min,#hr{transition:transform 1.4s cubic-bezier(.5,0,.2,1.3)}
+section{display:grid;gap:14px;justify-items:center;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+button,.btn{font:600 18px/1.2 Fredoka,"Trebuchet MS",sans-serif;min-height:52px;padding:14px 26px;border:0;border-radius:26px;background:#fff;color:var(--deep);cursor:pointer;text-decoration:none;transition:transform .2s}
+button:active{transform:scale(.96)}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+.quiet{background:var(--deep);color:#fff}
+#count{font-size:clamp(38px,11vw,54px);font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--butter)}
+.heart{position:fixed;bottom:-40px;width:28px;fill:var(--blush);pointer-events:none;animation:up 3.2s ease-in forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg);opacity:.2}}
+</style>
+<main>
+<svg id="clock" viewBox="0 0 320 340" role="img" aria-label="A clock tied with a ribbon bow, with the time from 11:55 onwards marked in pink">
+  <circle cx="166" cy="192" r="140" fill="#8f1541"/>
+  <circle cx="160" cy="184" r="140" fill="#ffd9e6"/>
+  <circle cx="160" cy="184" r="124" fill="#fff"/>
+  <path d="M160 184 L98 76.6 A124 124 0 0 1 222 291.4Z" fill="#ff9dbd"/>
+  <g id="ticks"></g>
+  <g fill="#8f1541" font-family="Fredoka,sans-serif" font-weight="600" font-size="24" text-anchor="middle"><text x="258" y="192">3</text><text x="160" y="291">6</text><text x="62" y="192">9</text><text x="160" y="102">12</text></g>
+  <g id="hr" style="transform-origin:160px 184px;transform:rotate(357.5deg)"><path d="M160 190V126" stroke="#8f1541" stroke-width="12" stroke-linecap="round"/></g>
+  <g id="min" style="transform-origin:160px 184px;transform:rotate(330deg)"><path d="M160 194V82" stroke="#c2255c" stroke-width="7" stroke-linecap="round"/></g>
+  <path transform="translate(160 185)" d="M0 14C-24-2-14-17-5-13Q-1-11 0-7Q1-11 5-13C14-17 24-2 0 14Z" fill="#ffe27a"/>
+  <g>
+    <path d="M150 42Q132 62 116 78L134 76L140 90Q154 66 162 46Z" fill="#dfe9ff"/>
+    <path d="M170 42Q188 62 204 78L186 76L180 90Q166 66 158 46Z" fill="#c3d3fb"/>
+    <path d="M160 36C132 2 92 0 90 22C88 50 104 68 160 42Z" fill="#fff"/>
+    <path d="M160 36C188 2 228 0 230 22C232 50 216 68 160 42Z" fill="#fff"/>
+    <path d="M156 39C134 26 112 22 104 30C112 44 134 46 156 41ZM164 39C186 26 208 22 216 30C208 44 186 46 164 41Z" fill="#c3d3fb"/>
+    <rect x="146" y="25" width="28" height="29" rx="11" fill="#fff"/><path d="M150 46Q160 54 171 45" stroke="#c3d3fb" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
+
+<section id="ask">
+  <h1>Hey Mawaaa, can I have your midnight?</h1>
+  <p>Call with me on 31 December, from 11:55 PM until we're satisfied, so we finish this year and start the next one together.</p>
+  <p style="font-weight:600;font-size:20px">From Hakim</p>
+  <div class="row"><button id="yes">Yes, call me</button><button id="no" class="quiet">Hmm, no</button></div>
+</section>
+
+<section id="done" hidden>
+  <h1 id="head" tabindex="-1" style="outline:0">It's a date!</h1>
+  <div><p id="lead">I'll call you in</p><div id="count"></div></div>
+  <p id="note">Now send me your answer so I know.</p>
+  <div class="row" id="send"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=Yes%21%20Call%20me%20tonight%20at%2011%3A55%20%E2%9D%A4%EF%B8%8F">Reply on WhatsApp</a><button id="copy" class="quiet">Copy reply</button></div>
+</section>
+
+<section id="bye" hidden>
+  <h1>Okay, sleep well Mawaaa</h1>
+  <p>No pressure at all. I'll wish you happy new year in the morning.</p>
+  <button id="back">Wait, I changed my mind</button>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const start=Date.parse('2026-12-31T23:55:00+08:00'),mid=start+3e5;
+$('ticks').innerHTML=Array.from({length:12},(_,i)=>i%3?`<path d="M160 70v12" transform="rotate(${i*30} 160 184)" stroke="#8f1541" stroke-width="5" stroke-linecap="round"/>`:'').join('');
+const show=id=>['ask','done','bye'].forEach(s=>$(s).hidden=s!==id);
+const p=n=>String(n).padStart(2,'0');
+const hands=(m,h)=>{$('min').style.transform=`rotate(${m}deg)`;$('hr').style.transform=`rotate(${h}deg)`};
+const tick=()=>{
+  const n=Date.now(),to=n<start?start:mid,s=Math.max(0,Math.ceil((to-n)/1000));
+  if(n<mid){
+    $('lead').textContent=n<start?"I'll call you in":'New year in';
+    $('count').textContent=(s>=3600?Math.floor(s/3600)+':':'')+p(Math.floor(s/60)%60)+':'+p(s%60);
+    if(n>=start)$('head').textContent="It's our time now";
+  }else{
+    $('head').textContent='Happy new year, Mawaaa';
+    $('lead').textContent='We made it to';
+    $('count').textContent='2027';$('note').hidden=$('send').hidden=true;
+  }
+};
+let timer;
+const accept=party=>{
+  show('done');hands(360,360);tick();clearInterval(timer);timer=setInterval(tick,1000);
+  try{localStorage.setItem('midnight','yes')}catch{}
+  if(!party)return;
+  $('head').focus({preventScroll:true});
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(let i=0;i<16;i++){
+    const d=document.createElement('div');d.className='heart';d.style.left=Math.random()*92+'%';d.style.animationDelay=Math.random()*1.2+'s';
+    d.innerHTML='<svg viewBox="0 0 32 30"><path d="M16 29C-8 13 2-2 11 1Q15 3 16 7Q17 3 21 1C30-2 40 13 16 29Z"/></svg>';
+    d.onanimationend=()=>d.remove();document.body.append(d);
+  }
+};
+const lines=['Sure? You can hang up anytime','Not even five minutes?','Really no'];let k=0;
+$('no').onclick=()=>{
+  if(k===lines.length){show('bye');return}
+  $('no').textContent=lines[k++];$('yes').style.transform=`scale(${1+k*.06})`;
+};
+$('yes').onclick=()=>accept(true);
+$('back').onclick=()=>accept(true);
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText('Yes! Call me tonight at 11:55 ❤️');$('copy').textContent='Copied'}
+  catch{$('note').textContent='Text me: "Yes! Call me tonight at 11:55"'}
+};
+let saved;try{saved=localStorage.getItem('midnight')}catch{}
+if(saved==='yes')accept(false);
+}
+</script>
+</body>
+</html>
